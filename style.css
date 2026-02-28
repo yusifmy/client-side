@@ -1,0 +1,192 @@
+/* =========================
+   Base / Color Scheme
+   ========================= */
+:root{
+  --bg: #0b1220;         /* dark navy */
+  --panel: #111b33;      /* slightly lighter */
+  --text: #e9eefc;       /* near white */
+  --muted: #b9c4ea;      /* soft text */
+  --accent: #ff3b3b;     /* red accent */
+  --accent2: #2bd4ff;    /* cyan accent */
+  --shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0a0f1c;
+  color: var(--text);
+}
+
+/* Sections so anchors look nice */
+main section{
+  padding: 70px 18px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+/* =========================
+   Navbar Layout
+   ========================= */
+.navbar{
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(11, 18, 32, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 14px 16px;
+}
+
+.logo{
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: .5px;
+  font-size: 18px;
+}
+.logo:hover{ color: var(--accent2); }
+
+/* Desktop links */
+.nav-links{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-links a{
+  display: block;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: 12px;
+
+  /* rollover effect */
+  transition: transform .15s ease, background .15s ease, color .15s ease;
+}
+
+.nav-links a:hover{
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+/* Call-to-action style */
+.nav-links a.cta{
+  color: var(--text);
+  background: linear-gradient(135deg, var(--accent), #ff7b7b);
+  box-shadow: var(--shadow);
+}
+.nav-links a.cta:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/* Active feedback (optional if you want to manually set it) */
+.nav-links a.active{
+  background: rgba(43,212,255,.15);
+  color: var(--text);
+  border: 1px solid rgba(43,212,255,.35);
+}
+
+/* =========================
+   Dropdown Menu (Desktop)
+   ========================= */
+.dropdown{
+  position: relative;
+}
+
+.dropdown-content{
+  list-style: none;
+  position: absolute;
+  top: 46px;
+  left: 0;
+
+  min-width: 200px;
+  padding: 8px;
+  margin: 0;
+
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,.10);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+
+  display: none;
+}
+
+.dropdown-content a{
+  padding: 10px 10px;
+  border-radius: 10px;
+}
+
+.dropdown:hover .dropdown-content{
+  display: block;
+}
+
+/* =========================
+   Mobile Responsive
+   ========================= */
+.nav-toggle{
+  display: none;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.10);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+@media (max-width: 780px){
+  .nav-toggle{ display: inline-flex; }
+
+  .nav-links{
+    position: absolute;
+    top: 60px;
+    left: 12px;
+    right: 12px;
+
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+
+    padding: 10px;
+    flex-direction: column;
+    align-items: stretch;
+
+    display: none; /* hidden until toggled */
+  }
+
+  .nav-links.show{
+    display: flex;
+  }
+
+  /* Make dropdown content appear as part of the list on mobile */
+  .dropdown-content{
+    position: static;
+    display: none;
+    box-shadow: none;
+    border: none;
+    padding: 6px;
+    margin-top: 4px;
+    background: rgba(255,255,255,.04);
+  }
+
+  /* When dropdown is opened (we’ll toggle with JS class) */
+  .dropdown.open .dropdown-content{
+    display: block;
+  }
+}
